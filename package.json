@@ -1,0 +1,24 @@
+{
+  "name": "xml-cdata-groovy-injection",
+  "displayName": "XML CDATA Groovy Injection",
+  "description": "Inject Groovy syntax highlighting into XML CDATA sections",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "contributes": {
+    "grammars": [
+      {
+        "scopeName": "text.xml.cdata-groovy.injection",
+        "path": "./syntaxes/xml-cdata-groovy.tmLanguage.json",
+        "injectTo": [
+          "text.xml"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.groovy.cdata": "groovy"
+        }
+      }
+    ]
+  }
+}

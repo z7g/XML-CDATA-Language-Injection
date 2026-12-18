@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "xml-cdata-groovy-injection",
+  "scopeName": "text.xml.cdata-groovy.injection",
+  "injectionSelector": "L:text.xml",
+  "patterns": [
+    {
+      "include": "#cdata-groovy"
+    }
+  ],
+  "repository": {
+    "cdata-groovy": {
+      "name": "meta.embedded.groovy.cdata",
+      "begin": "(<!\\[CDATA\\[)",
+      "end": "(\\]\\]>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.begin.xml"
+        }
+      },
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.xml"
+        }
+      },
+      "patterns": [
+        {
+          "include": "source.groovy"
+        }
+      ]
+    }
+  }
+}
