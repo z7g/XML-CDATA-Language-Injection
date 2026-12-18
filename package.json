@@ -1,13 +1,39 @@
 {
   "name": "xml-cdata-groovy-injection",
-  "displayName": "XML CDATA Groovy Injection",
-  "description": "Inject Groovy syntax highlighting into XML CDATA sections",
+  "displayName": "XML CDATA Language Injection",
+  "description": "Inject Groovy, JavaScript and Kotlin syntax highlighting into XML CDATA sections via @lang markers",
   "version": "0.0.1",
   "publisher": "local",
   "engines": {
     "vscode": "^1.85.0"
   },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "contributes": {
+    "configuration": {
+      "title": "XML CDATA Language Injection",
+      "properties": {
+        "xmlCdataInjection.defaultLanguage": {
+          "type": "string",
+          "enum": [
+            "",
+            "groovy",
+            "javascript",
+            "kotlin"
+          ],
+          "default": "",
+          "enumDescriptions": [
+            "No default language; only CDATA sections with a // @lang marker are highlighted",
+            "Groovy",
+            "JavaScript",
+            "Kotlin"
+          ],
+          "description": "Language used for CDATA sections without a // @lang marker. Empty means no language."
+        }
+      }
+    },
     "grammars": [
       {
         "scopeName": "text.xml.cdata-groovy.injection",
@@ -16,7 +42,9 @@
           "text.xml"
         ],
         "embeddedLanguages": {
-          "meta.embedded.groovy.cdata": "groovy"
+          "meta.embedded.groovy.cdata": "groovy",
+          "meta.embedded.javascript.cdata": "javascript",
+          "meta.embedded.kotlin.cdata": "gradle-kotlin-dsl"
         }
       }
     ]

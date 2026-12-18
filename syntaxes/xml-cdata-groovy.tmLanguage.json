@@ -1,16 +1,16 @@
 {
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-  "name": "xml-cdata-groovy-injection",
+  "name": "xml-cdata-lang-injection",
   "scopeName": "text.xml.cdata-groovy.injection",
   "injectionSelector": "L:text.xml",
   "patterns": [
     {
-      "include": "#cdata-groovy"
+      "include": "#cdata"
     }
   ],
   "repository": {
-    "cdata-groovy": {
-      "name": "meta.embedded.groovy.cdata",
+    "cdata": {
+      "name": "string.unquoted.cdata.xml",
       "begin": "(<!\\[CDATA\\[)",
       "end": "(\\]\\]>)",
       "beginCaptures": {
@@ -25,7 +25,57 @@
       },
       "patterns": [
         {
+          "include": "#lang-groovy"
+        },
+        {
+          "include": "#lang-javascript"
+        },
+        {
+          "include": "#lang-kotlin"
+        },
+        {
+          "x-default-language": "groovy",
+          "name": "meta.embedded.groovy.cdata",
+          "begin": "(?<=<!\\[CDATA\\[)",
+          "end": "(?=[ \\t]*//[ \\t]*@lang[ \\t]*=|\\]\\]>)",
+          "patterns": [
+            {
+              "include": "source.groovy"
+            }
+          ]
+        }
+      ]
+    },
+    "lang-groovy": {
+      "name": "meta.embedded.groovy.cdata",
+      "begin": "^[ \\t]*//[ \\t]*@lang[ \\t]*=[ \\t]*groovy\\b[^\\n]*$",
+      "end": "(?=[ \\t]*//[ \\t]*@lang[ \\t]*=|\\]\\]>)",
+      "patterns": [
+        {
           "include": "source.groovy"
+        }
+      ]
+    },
+    "lang-javascript": {
+      "name": "meta.embedded.javascript.cdata",
+      "begin": "^[ \\t]*//[ \\t]*@lang[ \\t]*=[ \\t]*javascript\\b[^\\n]*$",
+      "end": "(?=[ \\t]*//[ \\t]*@lang[ \\t]*=|\\]\\]>)",
+      "patterns": [
+        {
+          "include": "source.js"
+        }
+      ]
+    },
+    "lang-kotlin": {
+      "name": "meta.embedded.kotlin.cdata",
+      "begin": "^[ \\t]*//[ \\t]*@lang[ \\t]*=[ \\t]*kotlin\\b[^\\n]*$",
+      "end": "(?=[ \\t]*//[ \\t]*@lang[ \\t]*=|\\]\\]>)",
+      "patterns": [
+        {
+          "include": "source.kotlin"
+        },
+        {
+          "include": "source.gradle-kotlin-dsl"
         }
       ]
     }
